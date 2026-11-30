@@ -2,7 +2,8 @@
 # lives here and in scripts/full-suite/full-suite.sh (its header).
 # Started only by workflow_dispatch (dots at 04:30 Taiwan time, the 「发版」 step): no schedule, because merging a PR
 # must never start a full run and a sleeping self-hosted runner (niko-mac) would only pile cron runs up.
-# A commit that already has a final full-suite status is not tested again, so a second trigger costs seconds.
+# A commit that already has a final full-suite status is not tested again unless the stub passes force (quota-bar always
+# does), so a second trigger costs seconds.
 # issue-filer external: a reviewer agent files the nightly-red issue; the backstop step files one for a red it left
 # unfiled past review-window, on every run, because a red commit is rarely retriggered once the branch moves on.
 # Runner: the runner input only, never vars.CI_RUNNER (that routes PR CI). The runner needs bash and gh.

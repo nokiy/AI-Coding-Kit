@@ -24,7 +24,7 @@ gh workflow run stage-full.yml -R nokiy/quota-bar -f ref=main
 60
 
 ## green_action
-装不装 beta 由工作流自己判断，你不用管：全量绿才装；已装的就是这份代码就跳过；有 PR 带 `beta-installed` 正在验收也跳过。日报写「beta 已装 / 未装（原因见运行摘要）」。
+装不装 beta 由工作流自己判断，你不用管：全量绿后，工作流按已装 App 的指纹（源码树 + 编译方式）和 main 比，不同才装；有 PR 带 `beta-installed` 正在验收就不装，下次执行再比。你只触发、等结果、评审失败，不装也不补装。日报写「beta 已装 / 未装（原因见运行摘要）」。
 
 ## not_run_note
 全量跑在我 Mac 上的 runner（`niko-mac`）：Mac 睡着时任务排队，醒来自动跑；没跑成不用补救，发版前还有发版门兜底。
